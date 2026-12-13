@@ -1,0 +1,12 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+  <ImageView android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/panel_glass" android:importantForAccessibility="no"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
+      <TextView android:id="@+id/date" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:maxLines="2" android:textSize="17sp" android:textStyle="bold" android:textColor="#ffffff" android:shadowColor="#cc131713" android:shadowRadius="3"/>
+      <TextView android:id="@+id/opacity" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:background="@drawable/widget_press" android:text="◐" android:textSize="18sp" android:textColor="#ffffff" android:contentDescription="Change panel opacity"/>
+      <ImageButton android:id="@+id/add" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/add_press" android:src="@drawable/widget_plus" android:contentDescription="Add a task"/>
+    </LinearLayout>
+    <TextView android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="24dp" android:gravity="center_vertical" android:singleLine="true" android:ellipsize="end" android:textSize="12sp" android:textColor="#f2f4e9" android:shadowColor="#ff151915" android:shadowRadius="3"/>
+    <LinearLayout android:id="@+id/rows" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+</FrameLayout>

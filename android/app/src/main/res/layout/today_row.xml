@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
+  <ImageButton android:id="@+id/check" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/widget_press" android:src="@drawable/check_open" android:contentDescription="Complete task"/>
+  <TextView android:id="@+id/title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:maxLines="2" android:ellipsize="end" android:background="@drawable/widget_press" android:textColor="#ffffff" android:shadowColor="#ff151915" android:shadowRadius="3"/>
+  <TextView android:id="@+id/due" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:textSize="11sp" android:textColor="#d9ed90" android:shadowColor="#ff151915" android:shadowRadius="3"/>
+</LinearLayout>

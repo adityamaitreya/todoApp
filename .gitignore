@@ -1,0 +1,11 @@
+config.json
+.dart_tool/
+build/
+.flutter-plugins*
+__pycache__/
+
+# Environment files
+.env
+.env.*
+*.env
+!.env.example

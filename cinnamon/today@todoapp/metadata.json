@@ -1,0 +1,7 @@
+{
+  "uuid": "today@todoapp",
+  "name": "Today",
+  "description": "Your shared task list",
+  "max-instances": 1,
+  "prevent-decorations": true
+}
