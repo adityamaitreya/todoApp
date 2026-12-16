@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'notes.dart';
 import 'store.dart';
 import 'reminders.dart';
 import 'sync.dart';
@@ -135,7 +136,38 @@ class _GateState extends State<Gate> {
       ? const Scaffold(body: Center(child: CircularProgressIndicator()))
       : owner == null
       ? const Login()
-      : Today(widget.store, owner!, key: ValueKey(owner));
+      : Home(widget.store, owner!, key: ValueKey(owner));
+}
+
+/// Tasks and Notes as two sections. Both stay mounted so the task screen keeps
+/// its sync loop running while notes are open.
+class Home extends StatefulWidget {
+  final Store store;
+  final String owner;
+  const Home(this.store, this.owner, {super.key});
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  int section = 0;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: IndexedStack(index: section, children: [
+      Today(widget.store, widget.owner),
+      Notes(widget.store, widget.owner),
+    ]),
+    bottomNavigationBar: NavigationBar(
+      selectedIndex: section,
+      backgroundColor: panel,
+      height: 64,
+      onDestinationSelected: (i) => setState(() => section = i),
+      destinations: const [
+        NavigationDestination(icon: Icon(Icons.check_circle_outline), selectedIcon: Icon(Icons.check_circle), label: 'Tasks'),
+        NavigationDestination(icon: Icon(Icons.sticky_note_2_outlined), selectedIcon: Icon(Icons.sticky_note_2), label: 'Notes'),
+      ],
+    ),
+  );
 }
 
 // On Linux the browser hands Google's result back over loopback HTTP instead
@@ -433,6 +465,17 @@ class _TodayState extends State<Today> with WidgetsBindingObserver {
           event: PostgresChangeEvent.all,
           schema: 'public',
           table: 'todo_tasks',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'owner',
+            value: widget.owner,
+          ),
+          callback: (_) => sync(),
+        )
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'todo_notes',
           filter: PostgresChangeFilter(
             type: PostgresChangeFilterType.eq,
             column: 'owner',

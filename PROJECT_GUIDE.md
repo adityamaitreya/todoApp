@@ -7,6 +7,7 @@ Today is an offline-first task manager for **Android and Linux Mint Cinnamon**. 
 | Capability | How it works for the user |
 |---|---|
 | Manage tasks | Quick-add a task for today, pick another due date, edit its title, reschedule, complete, reopen or remove it. The main screen groups overdue, today and upcoming tasks and shows progress for today. |
+| Keep notes | A separate Notes section (bottom navigation) works like Google Keep: text notes and checklists, pin, colors, labels, archive, make a copy, grid or list view and search. Checklist items nest like Notion: Tab/Shift+Tab or the indent buttons make sub-items, dragging moves an item with its sub-items, and checking a parent checks its children. The editor saves as you type; **Save** (Ctrl+S) saves and closes. Delete and archive offer undo. Notes sync across devices like tasks. |
 | Review activity | Expand Completed to reopen a task. Activity history shows recent additions, edits, completions, reopenings and removals, with UTC timestamps. |
 | Use one account across devices | Sign up or sign in with email and password, optionally reveal the password while typing, or continue with Google. Each device maintains its own session. |
 | Work offline | Changes are saved on the device and queued for upload. Reopening the app, a scheduled check or a remote change can start a sync. |
@@ -61,6 +62,7 @@ Suppose you complete **Submit PPR** on your phone while it is offline.
 | Record | Stored on the device | Shared through Supabase |
 |---|---|---|
 | Task | `tasks` holds owner, task ID, title, local due date, completion and deletion flags, revision, writer and dirty flag. | `public.todo_tasks`, keyed by owner and task ID. The dirty flag is local. |
+| Note | `notes` holds owner, note ID, title, body, kind (`text` or `list`; list bodies are indented `- [ ]` lines), color, labels, pinned and archived flags, UTC edit time, deletion flag, revision, writer and dirty flag. | `public.todo_notes` via `put_note`, same (revision, writer) rule as tasks. Apply [migration 002](supabase/migrations/002_notes.sql) then [003](supabase/migrations/003_note_lists.sql). |
 | Activity | `events` holds event ID, owner, title, action, UTC time and upload status. | `public.todo_events`. Clients download the latest 100 account events; the activity panel displays up to 100. |
 | Device preferences | `settings` holds the device ID, active account, reminder switch, times and last delivered slots. Widget appearance is managed by each platform. | Reminder times and widget appearance are device-specific. |
 | Sign-in session | The Supabase SDK persists the session on the device. Signing out clears the active account selection; cached tasks remain associated with their owner. | Supabase Auth manages account identity. Database policies match each row's owner to the signed-in user. |
